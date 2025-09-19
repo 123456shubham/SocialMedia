@@ -50,6 +50,22 @@ kotlin {
             implementation(compose.components.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+
+            // Voyager Core
+            implementation("cafe.adriel.voyager:voyager-navigator:1.0.1")
+
+            // For Tab Navigation
+            implementation("cafe.adriel.voyager:voyager-tab-navigator:1.0.1")
+
+            // For Bottom Navigation
+            implementation("cafe.adriel.voyager:voyager-bottom-sheet-navigator:1.0.1")
+
+            // For Transitions/Animations
+            implementation("cafe.adriel.voyager:voyager-transitions:1.0.1")
+
+            // For Koin / Hilt / Kodein DI integration (choose what you use)
+            implementation("cafe.adriel.voyager:voyager-hilt:1.0.1")
+
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
