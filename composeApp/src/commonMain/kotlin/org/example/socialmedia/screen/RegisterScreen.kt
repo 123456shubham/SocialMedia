@@ -30,6 +30,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import org.example.socialmedia.components.AppButton
 import org.example.socialmedia.components.CommonTextView
 import org.example.socialmedia.components.CustomOutlinedTextField
@@ -54,6 +56,7 @@ data class RegisterScreen(val phoneNumber: String) : Screen{
 }
 @Composable
 fun RegisterScreenUI(mobile: String) {
+    val navigator= LocalNavigator.currentOrThrow
     var profileImage by remember { mutableStateOf<ImageBitmap?>(null) }
     var showCamera by remember { mutableStateOf(false) }
     var name by rememberSaveable{mutableStateOf("")}
@@ -113,7 +116,7 @@ fun RegisterScreenUI(mobile: String) {
             CustomOutlinedTextField(value = phone, onValueChange = { phone=it }, label = "Enter phone Number", isEnabled = false)
             Spacer_20dp()
 
-            AppButton(text = "Continue", onClick = { /*TODO*/ })
+            AppButton(text = "Continue", onClick = { navigator.push(ChatScreen) })
 
         }
     }

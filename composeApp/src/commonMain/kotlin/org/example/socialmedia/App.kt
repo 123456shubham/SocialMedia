@@ -27,7 +27,7 @@ import socialmedia.composeapp.generated.resources.compose_multiplatform
 fun App() {
     MaterialTheme {
 
-        Navigator(RegisterScreen)
+        Navigator(LoginScreen)
 //        var showContent by remember { mutableStateOf(false) }
 //        Column(
 //            modifier = Modifier
