@@ -64,7 +64,7 @@ kotlin {
             implementation("cafe.adriel.voyager:voyager-transitions:1.0.1")
 
             // For Koin / Hilt / Kodein DI integration (choose what you use)
-            implementation("cafe.adriel.voyager:voyager-hilt:1.0.1")
+//            implementation("cafe.adriel.voyager:voyager-hilt:1.0.1")
 
         }
         commonTest.dependencies {

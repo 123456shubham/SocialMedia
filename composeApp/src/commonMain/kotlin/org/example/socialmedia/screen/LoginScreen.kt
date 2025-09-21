@@ -19,6 +19,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import org.example.socialmedia.components.*
 import org.example.socialmedia.ui.theme.DarkBlue
  import org.example.socialmedia.ui.theme.white
@@ -35,6 +37,7 @@ object LoginScreen : Screen {
     override fun Content() {
         Box(modifier = Modifier.fillMaxSize()) {
             LoginScreenUI()
+
         }
     }
 }
@@ -112,6 +115,7 @@ fun OpenBottomSheetOTP(
 
     ) {
     var otp by rememberSaveable { mutableStateOf("") }
+    val navigator= LocalNavigator.currentOrThrow
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -195,7 +199,9 @@ fun OpenBottomSheetOTP(
                         onClick = {
                             if (otp.length == 4) {
                                 // ✅ Trigger OTP verification API
+                                navigator.push(RegisterScreen(phoneNumber))
                                 onDismiss()
+
                             } else {
                                 // ❌ Show error
                             }
