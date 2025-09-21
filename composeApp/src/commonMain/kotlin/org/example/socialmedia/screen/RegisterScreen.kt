@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.BottomAppBar
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.runtime.Composable
@@ -32,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
+import org.example.socialmedia.bottomNavigation.AppBottomBar
+import org.example.socialmedia.bottomNavigation.BottomTabs
 import org.example.socialmedia.components.AppButton
 import org.example.socialmedia.components.CommonTextView
 import org.example.socialmedia.components.CustomOutlinedTextField
@@ -116,7 +119,7 @@ fun RegisterScreenUI(mobile: String) {
             CustomOutlinedTextField(value = phone, onValueChange = { phone=it }, label = "Enter phone Number", isEnabled = false)
             Spacer_20dp()
 
-            AppButton(text = "Continue", onClick = { navigator.push(ChatScreen) })
+            AppButton(text = "Continue", onClick = { navigator.push(BottomTabs) })
 
         }
     }
