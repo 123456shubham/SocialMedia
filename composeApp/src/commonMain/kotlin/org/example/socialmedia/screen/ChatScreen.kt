@@ -2,6 +2,7 @@ package org.example.socialmedia.screen
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -30,6 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import cafe.adriel.voyager.core.screen.Screen
+import cafe.adriel.voyager.navigator.LocalNavigator
+import cafe.adriel.voyager.navigator.currentOrThrow
 import org.example.socialmedia.components.CommonTextView
 import org.example.socialmedia.components.TitleMedium
 import org.example.socialmedia.components.TitleSmall
@@ -132,11 +135,13 @@ object ChatScreen : Screen {
     }
 @Composable
 fun ChatScreenUI(chat: ChatItem) {
+    val navigator= LocalNavigator.currentOrThrow
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(12.dp),
+            .padding(12.dp).clickable{navigator.push(MessageScreen)},
         verticalAlignment = Alignment.CenterVertically
+
     ) {
         // Profile Picture
         Image(
