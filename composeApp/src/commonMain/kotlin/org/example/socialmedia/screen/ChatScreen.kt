@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -38,6 +39,8 @@ import org.example.socialmedia.ui.theme.white
 import org.jetbrains.compose.resources.painterResource
 import socialmedia.composeapp.generated.resources.Res
 import socialmedia.composeapp.generated.resources.dots
+import socialmedia.composeapp.generated.resources.girl
+import socialmedia.composeapp.generated.resources.kalash
 import socialmedia.composeapp.generated.resources.meta
 import socialmedia.composeapp.generated.resources.plus
 import socialmedia.composeapp.generated.resources.search
@@ -49,10 +52,10 @@ object ChatScreen : Screen {
     @Composable
     override fun Content() {
         val chats = listOf(
-            ChatItem("John", "Hey, how are you?", "8:41 AM", Res.drawable.user),
-            ChatItem("Emma", "Let’s meet tomorrow.", "9:15 AM", Res.drawable.user),
-            ChatItem("David", "Got it, thanks!", "10:05 AM", Res.drawable.user),
-            ChatItem("Sophia", "See you soon.", "11:22 AM", Res.drawable.user),
+            ChatItem("John", "Hey, how are you?", "8:41 AM", Res.drawable.girl),
+            ChatItem("Emma", "Let’s meet tomorrow.", "9:15 AM", Res.drawable.kalash),
+            ChatItem("David", "Got it, thanks!", "10:05 AM", Res.drawable.girl),
+            ChatItem("Sophia", "See you soon.", "11:22 AM", Res.drawable.kalash),
         )
 
         Scaffold(
@@ -142,7 +145,8 @@ fun ChatScreenUI(chat: ChatItem) {
             modifier = Modifier
                 .size(50.dp)
                 .background(Color.White, CircleShape)
-                .padding(5.dp)
+                .padding(5.dp) ,
+            contentScale = ContentScale.Crop
         )
 
         Spacer(modifier = Modifier.width(12.dp))
